@@ -1,5 +1,7 @@
 ## Introduction
 
+(Note: under construction).
+
 This document introduces **bish**, a new lightweight language designed to bring shell scripting into the 21st century. Bish aims to offer familiar and lightweight syntax to allow programmers to quickly get their shell scripts up and running. For portability, bish compiles to bash, which is available on most modern Linux based systems. Additional targets (such as sh, available on even more systems than bash) are planned for the future.
 
 Many people who have written moderate to complex bash scripts will tell you how frustrating it can be to deal with the many idiosyncrasies of bash. As a concrete example, bash functions do not allow for named arguments, which can discourage programmers from encapsulating common pieces of code into separate functions. Simple tasks such as evaluating expressions in bash are made more complicated by necessitating remembering whether to use `[[ ... ]]` or `(( ... ))` or `[ ... ]` or `-eq` versus `==`. The list goes on. Bish offers a familiar and comfortable syntax to express these operations, allowing programmers to rely on the bish compiler to deal with the specifics.
