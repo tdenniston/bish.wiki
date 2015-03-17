@@ -20,6 +20,7 @@ This will produce the compiler binary, which is named `bish`.  There are no depe
 Let's begin with the traditional "hello world" example. Create the file `hello.bish` with the contents:
 
     #!/path/to/bish -r
+    # hello.bish - Displays a greeting.
     println("Hello from Bish!");
 
 Then, simply run the bish script:
@@ -60,4 +61,51 @@ Run the bash program as normal:
     $ chmod +x hello.bash && ./hello.bash
     Hello from Bish!
 
-Using this ahead-of-time compile approach allows you to deploy and execute `hello.bash` as a normal bash script. This is the main advantage of using bish, as you gain the flexibility and comfort of programming in bish, but keep the portability of bash. Note that because bish is released under the MIT license, it is also perfectly fine to deploy a bish binary along with your applications if you wish to ship the bish scripts as they are.
+Using this ahead-of-time compile approach allows you to deploy and execute `hello.bash` as a normal bash script. This is the main advantage of using bish, as you gain the flexibility and comfort of programming in bish, but keep the portability of bash. Note that because bish is released under the MIT license, it is also perfectly fine to deploy a copy of bish along with your applications if you wish to ship the bish scripts as they are.
+
+## Exploring Bish
+
+Let's examine some of the features of the bish language.
+
+### Variables
+
+### Functions
+
+Defining and calling functions is unsurprising:
+
+    def square(x) {
+        return x*x;
+    }
+
+    print("square(4) is: ");
+    println(square(4));
+
+Bish also supports recursive function calls:
+
+    def factorial(n) {
+        if (n < 1) {
+            return 1;
+        } else {
+            return n * factorial(n-1);
+        }
+    }
+
+    print("factorial(5) is: ");
+    println(factorial(5));
+
+### String interpolation
+
+The above example can be generalized slightly by using string interpolation to print and use the value of the argument to `factorial`. We could write the above program as:
+
+    value = 5;
+    print("factorial($value) is: ");
+    println(factorial(value));
+
+To use a literal dollar sign, you must prefix it with a backslash (`\`):
+
+    println("Value is: $value, but this is not: \$value");
+    # Output is: Value is: 5, but this is not: $value
+
+### Loops and Conditionals
+
+### External Functions
