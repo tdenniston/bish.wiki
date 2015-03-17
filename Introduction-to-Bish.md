@@ -79,6 +79,7 @@ Defining and calling functions is unsurprising:
 
     print("square(4) is: ");
     println(square(4));
+    # Output: square(4) is: 16
 
 Bish also supports recursive function calls:
 
@@ -92,20 +93,45 @@ Bish also supports recursive function calls:
 
     print("factorial(5) is: ");
     println(factorial(5));
+    # Output: factorial(5) is: 120
 
-### String interpolation
+### String Interpolation
 
 The above example can be generalized slightly by using string interpolation to print and use the value of the argument to `factorial`. We could write the above program as:
 
     value = 5;
     print("factorial($value) is: ");
     println(factorial(value));
+    # Output: factorial(5) is: 120
 
 To use a literal dollar sign, you must prefix it with a backslash (`\`):
 
     println("Value is: $value, but this is not: \$value");
-    # Output is: Value is: 5, but this is not: $value
+    # Output: Value is: 5, but this is not: $value
 
-### Loops and Conditionals
+### Shell Functions
+
+Bish provides a number of builtin functions for performing shell tasks, such as displaying files or changing directories:
+
+     print("Files in current directory: ");
+     println(ls());
+     cd("/");
+     print("Files in / directory: ");
+     println(ls());
+
+This will display the list of files in the current directory, change to the root directory, and display the list of files there.
+
+The `ls()` and `cd()` functions are implemented as a part of the bish standard library, which can be viewed at `src/StdLib.bish`. The standard library is still quite small, but it will grow as time goes on.
 
 ### External Functions
+
+Sometimes, a shell function you need may not be implemented in the standard library. Or, you may wish to execute an external command as a part of your script. For this, bish offers the ability to execute arbitrary "external functions." External commands are inserted verbatim into the resulting compiled bash. The syntax is `@(command arg1 arg2...)`.
+
+For example, suppose you didn't know where StdLib.bish was located, and wished to invoke the `find` utility from a bish script. There is no `find()` function as a part of the standard library, but it can be called as an external command:
+
+    location = @(find . -name StdLib.bish);
+    println("Found it at: $location.");
+
+### Conditionals and Loops
+
+### Pipelines
