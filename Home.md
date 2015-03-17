@@ -157,6 +157,48 @@ You can also use this technique to access special bash variables, such as the HO
 
 Note the syntax `$(varname)` is used to distinguish from variables that should be interpolated into the string.
 
-### Conditionals and Loops
+### Conditionals
+
+If statements are written like this:
+
+    if (condition) {
+       ...
+    }
+
+You can have multiple `else if` clauses and one `else` clause:
+
+    if (condition) {
+       ...
+    } else if (condition2) {
+       ...
+    } else {
+       ...
+    }
+
+Note that currently the braces surrounding the bodies are required. For example:
+
+    # This is illegal:
+    # if (condition) body;
+    # This is how it should be written:
+    if (condition) { body; }
+
+### Loops
+
+Currently, bish only supports `for` loops. These can be used to iterate over a range of values.
+
+Iterating over a range of integers:
+
+    for (i in 0 .. 10) {
+        print("$i ");
+    }
+
+You can also iterate over list structures. Currently, this relies on the IFS splitting behavior implemented by bash (e.g. splitting on whitespace or newlines). For example, to iterate over a list of files:
+
+    files = ls();
+    for (f in files) {
+        println("Got file: $f");
+    }
+
+Explicit array structures are not yet supported by bish, but are planned.
 
 ### Pipelines
