@@ -132,6 +132,18 @@ For example, suppose you didn't know where StdLib.bish was located, and wished t
     location = @(find . -name StdLib.bish);
     println("Found it at: $location.");
 
+You can use interpolation for external functions as well:
+
+    file = "StdLib.bish";
+    location = @(find . -name $file);
+    println("Found '$file' at: $location.");
+
+You can also use this technique to access special bash variables, such as the HOME environment variable:
+
+    home = @(echo $(HOME));
+
+Note the syntax `$(varname)` is used to distinguish from variables that should be interpolated into the string.
+
 ### Conditionals and Loops
 
 ### Pipelines
