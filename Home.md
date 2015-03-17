@@ -69,6 +69,19 @@ Let's examine some of the features of the bish language.
 
 ### Variables
 
+Variables do not require declarations or special syntax to define them. Simply define them directly:
+
+    x = 3;
+    str = "This is a string.";
+
+You can redefine variables, but all definitions must be of the same type. For example:
+
+    x = 3;
+    x = 5;
+    x = x + 1;
+    # This would generate a compile error:
+    # x = "This is a string."; 
+
 ### Functions
 
 Defining and calling functions is unsurprising:
