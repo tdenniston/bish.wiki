@@ -10,6 +10,7 @@
     3. [Conditionals](#conditionals)
     3. [Loops](#loops)
     3. [Pipelines](#pipelines)
+    3. [Importing Scripts](#importing-scripts)
 
 <a name="introduction"/>
 ## Introduction
@@ -226,3 +227,6 @@ Explicit array structures are not yet supported by bish, but are planned.
 
 <a name="pipelines"/>
 ### Pipelines
+
+<a name="importing-scripts"/>
+### Importing Scripts
