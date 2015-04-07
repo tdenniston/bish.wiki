@@ -37,7 +37,7 @@ Let's begin with the traditional "hello world" example. Create the file `hello.b
 
     #!/path/to/bish -r
     # hello.bish - Displays a greeting.
-    println("Hello from Bish!");
+    println("Hello from Bish!")
 
 Then, simply run the bish script:
 
@@ -89,16 +89,21 @@ Let's examine some of the features of the bish language.
 
 Variables do not require declarations or special syntax to define them. Simply define them directly:
 
-    x = 3;
-    str = "This is a string.";
+    x = 3
+    str = "This is a string."
 
 You can redefine variables, but all definitions must be of the same type. For example:
 
-    x = 3;
-    x = 5;
-    x = x + 1;
+    x = 3
+    x = 5
+    x = x + 1
     # This would generate a compile error:
-    # x = "This is a string."; 
+    # x = "This is a string."
+
+Also note that in bish, statements do not need to end with a semicolon. However, you can use a semicolon to separate statements if you want several on the same line:
+
+    x = 3; y = 4
+    z = x+y
 
 <a name="functions"/>
 ### Functions
@@ -106,25 +111,25 @@ You can redefine variables, but all definitions must be of the same type. For ex
 Defining and calling functions is unsurprising:
 
     def square(x) {
-        return x*x;
+        return x*x
     }
 
-    print("square(4) is: ");
-    println(square(4));
+    print("square(4) is: ")
+    println(square(4))
     # Output: square(4) is: 16
 
 Bish also supports recursive function calls:
 
     def factorial(n) {
         if (n < 1) {
-            return 1;
+            return 1
         } else {
-            return n * factorial(n-1);
+            return n * factorial(n-1)
         }
     }
 
-    print("factorial(5) is: ");
-    println(factorial(5));
+    print("factorial(5) is: ")
+    println(factorial(5))
     # Output: factorial(5) is: 120
 
 <a name="string-interpolation"/>
@@ -132,14 +137,14 @@ Bish also supports recursive function calls:
 
 The above example can be generalized slightly by using string interpolation to print and use the value of the argument to `factorial`. We could write the above program as:
 
-    value = 5;
-    print("factorial($value) is: ");
-    println(factorial(value));
+    value = 5
+    print("factorial($value) is: ")
+    println(factorial(value))
     # Output: factorial(5) is: 120
 
 To use a literal dollar sign, you must prefix it with a backslash (`\`):
 
-    println("Value is: $value, but this is not: \$value");
+    println("Value is: $value, but this is not: \$value")
     # Output: Value is: 5, but this is not: $value
 
 <a name="shell-functions"/>
@@ -147,11 +152,11 @@ To use a literal dollar sign, you must prefix it with a backslash (`\`):
 
 Bish provides a number of builtin functions for performing shell tasks, such as displaying files or changing directories:
 
-     print("Files in current directory: ");
-     println(ls());
-     cd("/");
-     print("Files in / directory: ");
-     println(ls());
+     print("Files in current directory: ")
+     println(ls())
+     cd("/")
+     print("Files in / directory: ")
+     println(ls())
 
 This will display the list of files in the current directory, change to the root directory, and display the list of files there.
 
@@ -164,18 +169,18 @@ Sometimes, a shell function you need may not be implemented in the standard libr
 
 For example, suppose you didn't know where StdLib.bish was located, and wished to invoke the `find` utility from a bish script. There is no `find()` function as a part of the standard library, but it can be called as an external command:
 
-    location = @(find . -name StdLib.bish);
-    println("Found it at: $location.");
+    location = @(find . -name StdLib.bish)
+    println("Found it at: $location.")
 
 You can use interpolation for external functions as well:
 
-    file = "StdLib.bish";
-    location = @(find . -name $file);
-    println("Found '$file' at: $location.");
+    file = "StdLib.bish"
+    location = @(find . -name $file)
+    println("Found '$file' at: $location.")
 
 You can also use this technique to access special bash variables, such as the HOME environment variable:
 
-    home = @(echo $(HOME));
+    home = @(echo $(HOME))
 
 Note the syntax `$(varname)` is used to distinguish from variables that should be interpolated into the string.
 
@@ -201,9 +206,9 @@ You can have multiple `else if` clauses and one `else` clause:
 Note that currently the braces surrounding the bodies are required. For example:
 
     # This is illegal:
-    # if (condition) body;
+    # if (condition) body
     # This is how it should be written:
-    if (condition) { body; }
+    if (condition) { body }
 
 <a name="loops"/>
 ### Loops
@@ -213,14 +218,14 @@ Currently, bish only supports `for` loops. These can be used to iterate over a r
 Iterating over a range of integers:
 
     for (i in 0 .. 10) {
-        print("$i ");
+        print("$i ")
     }
 
 You can also iterate over list structures. Currently, this relies on the IFS splitting behavior implemented by bash (e.g. splitting on whitespace or newlines). For example, to iterate over a list of files:
 
-    files = ls();
+    files = ls()
     for (f in files) {
-        println("Got file: $f");
+        println("Got file: $f")
     }
 
 Explicit array structures are not yet supported by bish, but are planned.
