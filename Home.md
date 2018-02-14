@@ -11,8 +11,6 @@
     3. [Loops](#loops)
     3. [Pipelines](#pipelines)
     3. [Importing Scripts](#importing-scripts)
-
-<a name="introduction"/>
 ## Introduction
 
 (Note: under construction).
@@ -23,7 +21,6 @@ Many people who have written moderate to complex bash scripts will tell you how 
 
 The rest of this document will introduce new users to the bish syntax and lay out a roadmap for future development of bish. The specifics of the language are detailed in the (forthcoming) [language reference](LanguageRef).
 
-<a name="diving-in"/>
 ## Diving In
 
 First, we'll download and build the bish compiler:
@@ -79,12 +76,10 @@ Run the bash program as normal:
 
 Using this ahead-of-time compile approach allows you to deploy and execute `hello.bash` as a normal bash script. This is the main advantage of using bish, as you gain the flexibility and comfort of programming in bish, but keep the portability of bash. Note that because bish is released under the MIT license, it is also perfectly fine to deploy a copy of bish along with your applications if you wish to ship the bish scripts as they are.
 
-<a name="exploring-bish"/>
 ## Exploring Bish
 
 Let's examine some of the features of the bish language.
 
-<a name="variables"/>
 ### Variables
 
 Variables do not require declarations or special syntax to define them. Simply define them directly:
@@ -105,7 +100,6 @@ Also note that in bish, statements do not need to end with a semicolon. However,
     x = 3; y = 4
     z = x+y
 
-<a name="functions"/>
 ### Functions
 
 Defining and calling functions is unsurprising:
@@ -132,7 +126,6 @@ Bish also supports recursive function calls:
     println(factorial(5))
     # Output: factorial(5) is: 120
 
-<a name="string-interpolation"/>
 ### String Interpolation
 
 The above example can be generalized slightly by using string interpolation to print and use the value of the argument to `factorial`. We could write the above program as:
@@ -147,7 +140,6 @@ To use a literal dollar sign, you must prefix it with a backslash (`\`):
     println("Value is: $value, but this is not: \$value")
     # Output: Value is: 5, but this is not: $value
 
-<a name="shell-functions"/>
 ### Shell Functions
 
 Bish provides a number of builtin functions for performing shell tasks, such as displaying files or changing directories:
@@ -162,7 +154,6 @@ This will display the list of files in the current directory, change to the root
 
 The `ls()` and `cd()` functions are implemented as a part of the bish standard library, which can be viewed at `src/StdLib.bish`. The standard library is still quite small, but it will grow as time goes on.
 
-<a name="external-functions"/>
 ### External Functions
 
 Sometimes, a shell function you need may not be implemented in the standard library. Or, you may wish to execute an external command as a part of your script. For this, bish offers the ability to execute arbitrary "external functions." External commands are inserted verbatim into the resulting compiled bash. The syntax is `@(command arg1 arg2...)`.
@@ -184,7 +175,6 @@ You can also use this technique to access special bash variables, such as the HO
 
 Note the syntax `$(varname)` is used to distinguish from variables that should be interpolated into the string.
 
-<a name="conditionals"/>
 ### Conditionals
 
 If statements are written like this:
@@ -210,7 +200,6 @@ Note that currently the braces surrounding the bodies are required. For example:
     # This is how it should be written:
     if (condition) { body }
 
-<a name="loops"/>
 ### Loops
 
 Currently, bish only supports `for` loops. These can be used to iterate over a range of values.
@@ -230,8 +219,6 @@ You can also iterate over list structures. Currently, this relies on the IFS spl
 
 Explicit array structures are not yet supported by bish, but are planned.
 
-<a name="pipelines"/>
 ### Pipelines
 
-<a name="importing-scripts"/>
 ### Importing Scripts
